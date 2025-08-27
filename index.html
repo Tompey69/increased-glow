@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Increased Glow - Professional Makeup Artist</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a1a33;
+      --peach: #ffb07c;
+      --gold: #d4af37;
+      --light: #ffffff;
+      --dark: #222222;
+      --gray: #f8f9fa;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      line-height: 1.6;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 15px 0;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 150px;      /* Adjust as needed */
+  width: auto;       /* Keeps aspect ratio */
+  object-fit: contain;
+}
+
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-menu a:hover {
+      color: var(--peach);
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--peach);
+      transition: width 0.3s ease;
+    }
+
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+/* Active nav link (same as hover style) */
+.nav-menu a.active {
+  color: var(--peach);
+}
+
+.nav-menu a.active::after {
+  width: 100%;
+}
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(10,26,51,0.7), rgba(10,26,51,0.7)), url('pics/hero.png');
+    
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      background: linear-gradient(45deg, var(--peach), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .hero .description {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      line-height: 1.8;
+      opacity: 0.8;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 18px 40px;
+      background: linear-gradient(45deg, var(--peach), var(--gold));
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(255,176,124,0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255,176,124,0.4);
+    }
+
+    /* About Section */
+    .about {
+      padding: 100px 0;
+      background: var(--light);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--navy);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--peach);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      height:100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px var(--shadow);
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--navy);
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      color: #666;
+    }
+
+    .signature {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.5rem;
+      color: var(--peach);
+      margin-top: 20px;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 100px 0;
+      background: var(--gray);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(45deg, var(--peach), var(--gold));
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px var(--shadow);
+    }
+
+    .service-card .icon {
+      font-size: 3rem;
+      color: var(--peach);
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--navy);
+    }
+
+    .service-card .price {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .service-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Portfolio Section */
+    .portfolio {
+      padding: 100px 0;
+      background: var(--light);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .portfolio-item:hover {
+      transform: scale(1.05);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(10,26,51,0.8), rgba(255,176,124,0.8));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 100px 0;
+      background: var(--navy);
+      color: white;
+    }
+
+    .testimonials .section-title {
+      color: white;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.1);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      margin: 40px 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .testimonial-card .quote {
+      font-size: 1.2rem;
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .testimonial-card .author {
+      font-weight: bold;
+      color: var(--peach);
+    }
+    /* Hover effect for testimonials */
+.testimonial-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+
+    /* Booking Section */
+    .booking {
+      padding: 100px 0;
+      background: var(--gray);
+    }
+
+/* Style select dropdowns */
+.booking-form select {
+  padding: 12px;
+  padding-left: 40px; /* add this for spacing like the time input */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+  appearance: none;
+  position: relative;
+}
+
+
+    .form-group {
+      margin-bottom: 30px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: var(--navy);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--peach);
+    }
+
+    .price-display {
+      background: linear-gradient(45deg, var(--peach), var(--gold));
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin: 20px 0;
+      display: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(45deg, var(--navy), #1a2f5a);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(10,26,51,0.3);
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 100px 0;
+      background: var(--light);
+    }
+
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 60px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      color: var(--navy);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .contact-item i {
+      font-size: 1.5rem;
+      color: var(--peach);
+      margin-right: 20px;
+      width: 30px;
+    }
+
+    .social-links {
+      margin-top: 40px;
+    }
+
+    .social-links a {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      background: var(--peach);
+      color: white;
+      text-align: center;
+      line-height: 50px;
+      border-radius: 50%;
+      margin-right: 15px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      background: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    .map-placeholder {
+      background: var(--gray);
+      height: 300px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 1.2rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.2rem;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .contact-content {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-form {
+        padding: 30px 20px;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.8s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+  <img src="pics/logo-2.png" alt="Increased Glow Logo">
+</div>
+
+      <ul class="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content fade-in">
+      <h1>Increased Glow</h1>
+      <p class="subtitle">Professional Makeup Artistry</p>
+      <p class="description">Enhancing your natural beauty with precision, artistry, and passion. From bridal glam to everyday elegance, we create looks that make you shine.</p>
+      <a href="#booking" class="cta-button">Book Your Glow</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-content">
+        <div class="about-image">
+          <img src="pics/increase.jpg" alt="Adeboye Increase Olaoluwa - Professional Makeup Artist">
+        </div>
+        <div class="about-text">
+          <h3>Hello, I'm Increase</h3>
+          <p>Welcome to Increased Glow, where beauty meets artistry. My name is <strong>Adeboye Increase Olaoluwa</strong>, and I'm a passionate makeup artist dedicated to enhancing your natural radiance.</p>
+          
+          <p>With years of experience in bridal makeup, special occasions, photoshoots, and everyday beauty, I believe that makeup is more than just colors and brushes—it's an art form that boosts confidence and celebrates individuality.</p>
+          
+          <p>What sets Increased Glow apart is my commitment to understanding each client's unique style, personality, and vision. Whether you're preparing for your wedding day, a special photoshoot, or simply want to feel fabulous, I'm here to create the perfect look that's uniquely you.</p>
+          
+          <div class="signature">~ Increase</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title">My Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <h3>Bridal Makeup</h3>
+          <div class="price">₦50,000</div>
+          <p>Your dream wedding deserves the perfect look. Full luxury glam with trial session, long-lasting finish, and touch-up kit included.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="icon">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h3>Photoshoot Makeup</h3>
+          <div class="price">₦25,000</div>
+          <p>Professional photo-ready makeup with HD finish, contouring, and highlighting. Perfect for professional headshots and fashion shoots.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="icon">
+            <i class="fas fa-birthday-cake"></i>
+          </div>
+          <h3>Special Occasions</h3>
+          <div class="price">₦20,000</div>
+          <p>Glamorous looks for birthdays, parties, and celebrations. Bold eyes, vibrant lips, and a finish that lasts all night.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Wedding Guest</h3>
+          <div class="price">₦18,000</div>
+          <p>Elegant and sophisticated makeup that complements your outfit and photographs beautifully throughout the event.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="icon">
+            <i class="fas fa-sun"></i>
+          </div>
+          <h3>Everyday Glam</h3>
+          <div class="price">₦15,000</div>
+          <p>Natural, everyday glow with light foundation and soft colors. Perfect for work, casual outings, or date nights.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <h3>Home Service</h3>
+          <div class="price">+₦15,000</div>
+          <p>I'll come to you! Home service available for all packages with additional transport fee. Convenience at your doorstep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="portfolio">
+    <div class="container">
+      <h2 class="section-title">My Work</h2>
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <img src="pics/bridal1.jpg" alt="Bridal Makeup">
+          <div class="portfolio-overlay">Bridal Glam</div>
+        </div>
+        <div class="portfolio-item">
+          <img src="pics/makeup-2.jpg" alt="Photoshoot Makeup">
+          <div class="portfolio-overlay">Photoshoot Ready</div>
+        </div>
+        <div class="portfolio-item">
+          <img src="pics/special.jpg" alt="Special Occasion">
+          <div class="portfolio-overlay">Special Occasion</div>
+        </div>
+        <div class="portfolio-item">
+          <img src="pics/makeup-4.jpg" alt="Natural Glam">
+          <div class="portfolio-overlay">Natural Glow</div>
+        </div>
+        <div class="portfolio-item">
+          <img src="pics/makeup-1.jpg" alt="Evening Look">
+          <div class="portfolio-overlay">Evening Glam</div>
+        </div>
+        <div class="portfolio-item">
+          <img src="pics/makeup-6.jpg" alt="Wedding Guest">
+          <div class="portfolio-overlay">Wedding Guest</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">What My Clients Say</h2>
+
+    <div class="testimonial-card">
+      <p class="quote">"Increase made me feel absolutely stunning on my wedding day. The makeup was flawless and lasted all night. I couldn't have asked for a better artist!"</p>
+      <p class="author">- Blessing O.</p>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="quote">"I loved how natural yet glamorous my look turned out. Increase is patient and really listens to what you want. I received so many compliments and felt truly confident."</p>
+      <p class="author">- Maryam Idris</p>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="quote">"Her attention to detail is unmatched! I felt so confident at my birthday party thanks to her amazing work. The makeup lasted perfectly all evening."</p>
+      <p class="author">- Esther Simon</p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Booking Section -->
+  <section id="booking" class="booking">
+    <div class="container">
+      <h2 class="section-title">Book Your Session</h2>
+      <form class="booking-form" id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required placeholder="+234...">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label for="time">Preferred Time</label>
+            <input type="time" id="time" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="service">Select Service</label>
+          <select id="service" required>
+            <option value="">Choose your service...</option>
+            <option value="Bridal Makeup" data-price="50000">Bridal Makeup - ₦50,000</option>
+            <option value="Photoshoot Makeup" data-price="25000">Photoshoot Makeup - ₦25,000</option>
+            <option value="Special Occasions" data-price="20000">Special Occasions - ₦20,000</option>
+            <option value="Wedding Guest" data-price="18000">Wedding Guest - ₦18,000</option>
+            <option value="Everyday Glam" data-price="15000">Everyday Glam - ₦15,000</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="location">Service Location</label>
+          <select id="location" required>
+            <option value="">Choose location...</option>
+            <option value="Studio">Studio Visit (No extra charge)</option>
+            <option value="Home Service">Home Service (+₦15,000)</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Special Requests (Optional)</label>
+          <textarea id="message" rows="4" placeholder="Tell me about your vision, any special requirements, or questions..."></textarea>
+        </div>
+        
+        <div id="priceDisplay" class="price-display">
+          <i class="fas fa-tag"></i> Total: ₦0
+        </div>
+        
+        <button type="submit" class="submit-btn">
+          <i class="fab fa-whatsapp"></i> Book via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contact-content">
+        <div class="contact-info">
+          <h3>Let's Connect</h3>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+234 703 965 0044</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>boyeposi20@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Festrut Estate, No 5 Green Lane, Katampe, Abuja 900108, Federal Capital Territory</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Sat: 9AM - 7PM</span>
+          </div>
+          
+          <div class="social-links">
+            <a href="https://instagram.com/Increased_Glow" target="_blank">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/2347039650044" target="_blank">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:boyeposi20@gmail.com">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+        
+        <a href="https://maps.app.goo.gl/ZCrgYAMieC9VUsR4A?g_st=ic" target="_blank" style="text-decoration: none; color: inherit;">
+          <div class="map-placeholder" style="text-align: center;">
+            <img src="pics/location1.png" alt="Studio Location" style="width: 100%; max-width: 300px; border-radius: 10px; margin-bottom: 10px;">
+            <i class="fas fa-map-marker-alt" style="font-size: 2rem; color: var(--peach);"></i>
+            <br>Studio Location Map
+          </div>
+        </a>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Increased Glow. All rights reserved. | Enhancing Beauty, One Face at a Time</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Booking Form Handler
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const serviceSelect = document.getElementById('service');
+      const service = serviceSelect.value;
+      const basePrice = parseInt(serviceSelect.options[serviceSelect.selectedIndex].dataset.price) || 0;
+      const location = document.getElementById('location').value;
+      const message = document.getElementById('message').value;
+      
+      let totalPrice = basePrice;
+      if (location === 'Home Service') {
+        totalPrice += 15000;
+      }
+      
+      const whatsappMessage = `Hello! I'd like to book a makeup session.
+
+📝 *Booking Details:*
+Name: ${name}
+Phone: ${phone}
+Service: ${service}
+Date: ${date}
+Time: ${time}
+Location: ${location}
+Total Price: ₦${totalPrice.toLocaleString()}
+
+${message ? `Special Requests: ${message}` : ''}
+
+Looking forward to my glow session! ✨`;
+      
+      const whatsappUrl = `https://wa.me/2347039650044?text=${encodeURIComponent(whatsappMessage)}`;
+      window.open(whatsappUrl, '_blank');
+    });
+
+    // Price Calculator
+    function updatePrice() {
+      const serviceSelect = document.getElementById('service');
+      const locationSelect = document.getElementById('location');
+      const priceDisplay = document.getElementById('priceDisplay');
+      
+      if (serviceSelect.value && locationSelect.value) {
+        let basePrice = parseInt(serviceSelect.options[serviceSelect.selectedIndex].dataset.price) || 0;
+        let totalPrice = basePrice;
+        
+        if (locationSelect.value === 'Home Service') {
+          totalPrice += 15000;
+        }
+        
+        priceDisplay.innerHTML = `<i class="fas fa-tag"></i> Total: ₦${totalPrice.toLocaleString()}`;
+        priceDisplay.style.display = 'block';
+      } else {
+        priceDisplay.style.display = 'none';
+      }
+    }
+
+    document.getElementById('service').addEventListener('change', updatePrice);
+    document.getElementById('location').addEventListener('change', updatePrice);
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.style.background = 'rgba(255,255,255,0.98)';
+        navbar.style.boxShadow = '0 2px 30px rgba(0,0,0,0.15)';
+      } else {
+        navbar.style.background = 'rgba(255,255,255,0.95)';
+        navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+      }
+    });
+
+    // Animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, observerOptions);
+
+    // Observe all sections
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+
+    // Set minimum date to today for booking form
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').min = today;
+
+    // Add some interactive effects
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-10px) scale(1.02)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+
+    // Add loading state to form submission
+    const form = document.getElementById('bookingForm');
+    const submitBtn = form.querySelector('.submit-btn');
+    const originalBtnText = submitBtn.innerHTML;
+
+    form.addEventListener('submit', function() {
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening WhatsApp...';
+      submitBtn.disabled = true;
+      
+      setTimeout(() => {
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+      }, 3000);
+    });
+  </script>
+<script>
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".nav-menu a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    const sectionHeight = section.offsetHeight;
+    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === `#${current}`) {
+      link.classList.add("active");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
